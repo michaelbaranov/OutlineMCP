@@ -88,8 +88,8 @@ For more information, refer to the official Outline API documentation.
         sb.AppendLine();
         sb.AppendLine("## Environment Setup");
         sb.AppendLine("The Outline API requires proper configuration to function correctly:");
-        sb.AppendLine("1. `OUTLINE_BASE_URL` environment variable should point to your Outline instance");
-        sb.AppendLine("2. `OUTLINE_API_TOKEN` environment variable must contain a valid API token");
+        sb.AppendLine("1. `Outline__BaseUrl` environment variable should point to your Outline instance");
+        sb.AppendLine("2. `Outline__ApiToken` environment variable must contain a valid API token");
         
         return sb.ToString();
     }

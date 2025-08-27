@@ -77,8 +77,8 @@ Added comprehensive security test suite (`SecurityTests.cs`) covering:
 - Enhanced logging configuration
 
 ### Environment Variables
-- Enforced HTTPS for OUTLINE_BASE_URL
-- Improved validation for OUTLINE_API_TOKEN
+- Enforced HTTPS for Outline__BaseUrl
+- Improved validation for Outline__ApiToken
 
 ## Best Practices Implemented
 
@@ -92,7 +92,7 @@ Added comprehensive security test suite (`SecurityTests.cs`) covering:
 ## Security Recommendations for Production
 
 1. **Environment Setup**:
-   - Use HTTPS-only URLs for OUTLINE_BASE_URL
+   - Use HTTPS-only URLs for Outline__BaseUrl
    - Store API tokens securely (Azure Key Vault, AWS Secrets Manager, etc.)
    - Use environment-specific configuration files
 

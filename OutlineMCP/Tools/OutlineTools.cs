@@ -123,12 +123,12 @@ public class OutlineTools
     {
         if (string.IsNullOrWhiteSpace(_settings.BaseUrl))
         {
-            return "Configuration error: Base URL is not configured. Please set OUTLINE_BASE_URL environment variable.";
+            return "Configuration error: Base URL is not configured. Please set Outline__BaseUrl environment variable.";
         }
         
         if (string.IsNullOrWhiteSpace(_settings.ApiToken))
         {
-            return "Configuration error: API token is not configured. Please set OUTLINE_API_TOKEN environment variable.";
+            return "Configuration error: API token is not configured. Please set Outline__ApiToken environment variable.";
         }
         
         try

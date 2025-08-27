@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using OutlineMCP.Settings;
 
 namespace OutlineMCP.Services;
@@ -10,7 +11,7 @@ public static class ServiceCollectionExtensions
     {
         // Register settings
         services.Configure<OutlineSettings>(configuration.GetSection("Outline"));
-        services.AddSingleton<OutlineSettings>();
+        services.AddSingleton(sp => sp.GetRequiredService<IOptions<OutlineSettings>>().Value);
         
         // Register HttpClient for OutlineTools with security configurations
         services.AddHttpClient<OutlineTools>(client =>

@@ -35,12 +35,12 @@ Set the following environment variables:
 
 ```bash
 # Windows
-set OUTLINE_BASE_URL=https://your-outline-instance.com
-set OUTLINE_API_TOKEN=your-api-token
+set Outline__BaseUrl=https://your-outline-instance.com
+set Outline__ApiToken=your-api-token
 
 # Linux/Mac
-export OUTLINE_BASE_URL=https://your-outline-instance.com
-export OUTLINE_API_TOKEN=your-api-token
+export Outline__BaseUrl=https://your-outline-instance.com
+export Outline__ApiToken=your-api-token
 ```
 
 **Note**: For local development, you can copy `appsettings.json.template` to `appsettings.json` and modify the settings as needed. The `appsettings.json` file is ignored by git for security reasons.
@@ -98,12 +98,12 @@ Set your environment variables before starting the MCP server:
 
 ```bash
 # Windows
-set OUTLINE_BASE_URL=https://your-outline-instance.com
-set OUTLINE_API_TOKEN=your-api-token
+set Outline__BaseUrl=https://your-outline-instance.com
+set Outline__ApiToken=your-api-token
 
 # Linux/Mac
-export OUTLINE_BASE_URL=https://your-outline-instance.com
-export OUTLINE_API_TOKEN=your-api-token
+export Outline__BaseUrl=https://your-outline-instance.com
+export Outline__ApiToken=your-api-token
 ```
 
 **Note**: These environment variables must be set when starting the MCP server, not in the Cursor configuration.
@@ -220,8 +220,8 @@ The server uses environment variables for configuration:
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `OUTLINE_BASE_URL` | Your Outline instance URL | Yes |
-| `OUTLINE_API_TOKEN` | API token for authentication | Yes |
+| `Outline__BaseUrl` | Your Outline instance URL | Yes |
+| `Outline__ApiToken` | API token for authentication | Yes |
 
 ## Error Handling
 

@@ -114,8 +114,8 @@ using Microsoft.Extensions.DependencyInjection;
 // Example configuration pattern
 public class OutlineService
 {
-    private readonly string _apiToken = Environment.GetEnvironmentVariable("OUTLINE_API_TOKEN")
-        ?? throw new InvalidOperationException("OUTLINE_API_TOKEN is required");
+    private readonly string _apiToken = Environment.GetEnvironmentVariable("Outline__ApiToken")
+        ?? throw new InvalidOperationException("Outline__ApiToken is required");
 }
 ```
 

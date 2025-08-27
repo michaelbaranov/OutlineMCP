@@ -24,10 +24,9 @@ public class OutlineToolsTests
         _handlerMock = new Mock<HttpMessageHandler>();
         _httpClient = new HttpClient(_handlerMock.Object);
         
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
-        Environment.SetEnvironmentVariable("OUTLINE_BASE_URL", "https://test.example.com");
+        var settings = new OutlineSettings(){ BaseUrl = "https://test.example.com", ApiToken = "test-token" };
         
-        _outlineTools = new OutlineTools(_httpClient, new OutlineSettings());
+        _outlineTools = new OutlineTools(_httpClient, settings);
     }
 
     private void SetupMockResponse(string responseContent, HttpStatusCode statusCode = HttpStatusCode.OK)
@@ -71,7 +70,6 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"results\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.SearchDocuments("test query", 5);
@@ -87,7 +85,6 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"results\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.SearchWiki("test query", 10);
@@ -105,7 +102,7 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"results\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
+        Environment.SetEnvironmentVariable("Outline__ApiToken", "test-token");
 
         // Act
         var result = await _outlineTools.SearchChangeTracker("test query", 10);
@@ -121,7 +118,7 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"results\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
+        Environment.SetEnvironmentVariable("Outline__ApiToken", "test-token");
 
         // Act
         var result = await _outlineTools.SearchPasswordSecure("test query", 10);
@@ -137,7 +134,7 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"results\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
+        Environment.SetEnvironmentVariable("Outline__ApiToken", "test-token");
 
         // Act
         var result = await _outlineTools.SearchPrivilegedSecure("test query", 10);
@@ -154,7 +151,6 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"document\": {}}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.GetDocument("doc-123");
@@ -170,7 +166,6 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"documents\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.ListDocuments(20, "updatedAt", true);
@@ -186,7 +181,6 @@ public class OutlineToolsTests
         // Arrange
         const string expectedResponse = "{\"collections\": []}";
         SetupMockResponse(expectedResponse);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.ListCollections(15);
@@ -201,7 +195,6 @@ public class OutlineToolsTests
     {
         // Arrange
         SetupMockResponse("", HttpStatusCode.InternalServerError);
-        Environment.SetEnvironmentVariable("OUTLINE_API_TOKEN", "test-token");
 
         // Act
         var result = await _outlineTools.SearchDocuments("test query");
